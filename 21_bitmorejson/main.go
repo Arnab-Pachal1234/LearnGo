@@ -15,7 +15,8 @@ type course struct {
 }
 
 func main() {
-	EncodeJson()
+	// EncodeJson()
+	DecodeJson()
 }
 func EncodeJson() {
 	lcoCourses := []course{
@@ -29,4 +30,33 @@ func EncodeJson() {
 		panic(err)
 	}
 	fmt.Printf("%s\n", finaljson)
+}
+
+func DecodeJson() {
+	jsonDataFromWeb := []byte(`
+	{
+	"coursename" : "ReactJs BootCamp",
+	"price" : 299,
+	"website" : "google.com",
+	"tags":["web-dev","js"]
+	}`)
+
+	var lcoCourse course
+	checkValid := json.Valid(jsonDataFromWeb)
+
+	if checkValid {
+		fmt.Println("JSON was valid")
+		json.Unmarshal(jsonDataFromWeb, &lcoCourse)
+		fmt.Printf("%#v\n", lcoCourse)
+		fmt.Printf("%s", lcoCourse.Name)
+	} else {
+		fmt.Println("JSON was Invalid")
+	}
+	var myOnlineData map[string]interface{}
+	json.Unmarshal(jsonDataFromWeb, &myOnlineData)
+	fmt.Printf("%#v\n", lcoCourse)
+
+	for k, v := range myOnlineData {
+		fmt.Printf("Key is %v and value is %v and Type is %T \n", k, v, v)
+	}
 }
